@@ -13,7 +13,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        if (PHP_OS_FAMILY !== 'Windows' && is_dir(base_path('../public_html'))) {
+            $publicHtml = realpath(base_path('../public_html'));
+            if ($publicHtml !== false) {
+                $this->app->usePublicPath($publicHtml);
+            }
+        }
     }
 
     /**

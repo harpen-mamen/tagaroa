@@ -47,7 +47,9 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            'root' => (PHP_OS_FAMILY !== 'Windows' && is_dir(public_path('storage')) && ! is_link(public_path('storage')))
+                ? public_path('storage')
+                : storage_path('app/public'),
             // Keep local media URLs relative so they work on localhost, LAN, and tunnels.
             'url' => '/storage',
             'visibility' => 'public',
