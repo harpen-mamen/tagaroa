@@ -7,7 +7,6 @@ use App\Http\Controllers\OrganizationDocumentController;
 use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\WeatherController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Storage;
 
 Route::get('/', [PublicSiteController::class, 'home'])->name('home');
 Route::get('/rubrik/{slug}', [PublicSiteController::class, 'category'])->whereIn('slug', ['kampus', 'nusa-utara', 'suara', 'sosok', 'lensa'])->name('category');
@@ -30,16 +29,3 @@ Route::get('/admin/organization/documents/{document}/download', [OrganizationDoc
 Route::get('/informasi/{page}', InformationPageController::class)
     ->whereIn('page', ['tentang', 'redaksi', 'kontak', 'pedoman-media-siber', 'kode-etik-jurnalistik', 'hak-jawab-koreksi', 'kebijakan-privasi', 'syarat-ketentuan', 'disclaimer'])
     ->name('information');
-Route::get('/storage/{path}', function (string $path) {
-    $disk = Storage::disk('public');
-    $root = realpath($disk->path(''));
-    $fullPath = $root ? realpath($disk->path($path)) : false;
-
-    if (! $root || ! $fullPath || ! str_starts_with($fullPath, $root.DIRECTORY_SEPARATOR) || ! is_file($fullPath) || str_starts_with(basename($fullPath), '.')) {
-        abort(404);
-    }
-
-    return response()->file($fullPath, [
-        'Cache-Control' => 'public, max-age=604800',
-    ]);
-})->where('path', '.*')->name('storage.public');

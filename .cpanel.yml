@@ -10,5 +10,5 @@ deployment:
     - sed -e "s|/../storage/|/../laravel/storage/|g" -e "s|/../vendor/|/../laravel/vendor/|g" -e "s|/../bootstrap/app.php')|/../laravel/bootstrap/app.php')->usePublicPath(__DIR__)|g" ./public/index.php > $PUBLICPATH/index.php
     - touch $PUBLICPATH/.htaccess
     - grep -q "RewriteRule \^ index.php" $PUBLICPATH/.htaccess || { printf '\n' >> $PUBLICPATH/.htaccess; cat ./public/.htaccess >> $PUBLICPATH/.htaccess; }
-    - ln -sfn $DEPLOYPATH/storage/app/public $PUBLICPATH/storage
+    - rm -f $PUBLICPATH/storage
     - (cd $DEPLOYPATH && if [ ! -f vendor/autoload.php ]; then (composer install --no-dev --optimize-autoloader --no-interaction > storage/logs/deploy-composer.log 2>&1 || /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction >> storage/logs/deploy-composer.log 2>&1 || true); fi)
