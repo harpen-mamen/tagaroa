@@ -6,3 +6,6 @@ deployment:
     - /bin/mkdir -p $DEPLOYPATH $PUBLICPATH
     - rsync -a --exclude='.git' --exclude='.cpanel.yml' --exclude='.env' --exclude='node_modules' --exclude='vendor' --exclude='storage/app/public' --exclude='public/storage' ./ $DEPLOYPATH/
     - rsync -a --exclude='index.php' --exclude='.htaccess' --exclude='storage' ./public/ $PUBLICPATH/
+    - sed -e "s|/../storage/|/../laravel/storage/|g" -e "s|/../vendor/|/../laravel/vendor/|g" -e "s|/../bootstrap/app.php')|/../laravel/bootstrap/app.php')->usePublicPath(__DIR__)|g" ./public/index.php > $PUBLICPATH/index.php
+    - touch $PUBLICPATH/.htaccess
+    - grep -q "RewriteRule \^ index.php" $PUBLICPATH/.htaccess || { printf '\n' >> $PUBLICPATH/.htaccess; cat ./public/.htaccess >> $PUBLICPATH/.htaccess; }
