@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="Infografis contoh alur verifikasi tulisan">
+<rect width="1200" height="700" fill="#0b2f53"/>
+<circle cx="1060" cy="110" r="96" fill="#f4bd45"/>
+<path d="M0 550 Q200 455 400 550 T800 550 T1200 550 V700 H0Z" fill="#168aad"/>
+<text x="80" y="110" fill="#79d7e7" font-family="Arial,sans-serif" font-size="28" font-weight="700">TAGAROA · INFOGRAFIS CONTOH</text>
+<text x="80" y="190" fill="white" font-family="Arial,sans-serif" font-size="50" font-weight="700">Alur verifikasi tulisan</text>
+<g fill="#ffffff" font-family="Arial,sans-serif" font-size="27" text-anchor="middle">
+<rect x="70" y="265" width="300" height="155" rx="22" fill="#17527f"/><text x="220" y="335">1. Periksa sumber</text><text x="220" y="376">dan tanggal</text>
+<rect x="450" y="265" width="300" height="155" rx="22" fill="#17527f"/><text x="600" y="335">2. Konfirmasi</text><text x="600" y="376">data dan kutipan</text>
+<rect x="830" y="265" width="300" height="155" rx="22" fill="#17527f"/><text x="980" y="335">3. Sunting lalu</text><text x="980" y="376">terbitkan</text>
+</g>
+<text x="80" y="630" fill="white" font-family="Arial,sans-serif" font-size="24">Ilustrasi fiktif untuk uji tampilan · Bukan data penelitian</text>
+</svg>
