@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/tagaroa/laravel
+    - export PUBLICPATH=/home/tagaroa/public_html
+    - /bin/mkdir -p $DEPLOYPATH $PUBLICPATH
+    - rsync -a --exclude='.git' --exclude='.cpanel.yml' --exclude='.env' --exclude='node_modules' --exclude='vendor' --exclude='storage/app/public' --exclude='public/storage' ./ $DEPLOYPATH/
+    - rsync -a --exclude='index.php' --exclude='.htaccess' --exclude='storage' ./public/ $PUBLICPATH/
